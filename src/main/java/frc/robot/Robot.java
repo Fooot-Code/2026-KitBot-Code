@@ -38,30 +38,13 @@ import frc.robot.Constants.speakerShooter;
  * project.
  */
 public class Robot extends TimedRobot {
-  private Command m_autonomousCommand;
 
-
- // final Pneumatics pneumatics = new Pneumatics();
+  private Command m_autonomousCommand; // make this just shoot
   final DriveBase drive = new DriveBase();
-
   final Intake intake = new Intake();
- // final ToggleCompressor toggleCompressor = new ToggleCompressor(pneumatics);
   final Gyro gyro = new Gyro();
   final Timer timer = new Timer();
-  final Limelight lime = new Limelight();
-  final speakerShooter shooter = new speakerShooter();
 
-  final Pnumatics gearBox = new Pnumatics(drive);
-
-  final WristIntake wrist = new WristIntake();
-  final Elevator elevator = new Elevator();
-  final Midi midi = new Midi();
-
-
- 
-  SendableChooser<Command> autoChooser = new SendableChooser<Command>();
-  SendableChooser<Integer> controlChooser = new SendableChooser<Integer>();
-  SendableChooser<Pose2d> poseChooser  = new SendableChooser<Pose2d>();
 
 
 
@@ -78,29 +61,13 @@ public class Robot extends TimedRobot {
     // autonomous chooser on the dashboard.
     semiAutoManager.configureSemiAutoManager(drive, gyro, lime, timer);
 
-    controlInitalizer.controlInitalizerFromRobot(drive, gearBox, wrist, intake, elevator, shooter);
-
     configureControls();
     midi.InitButtons();
 
     
     // starts the auto selector
-
-    autoChooser.setDefaultOption("doNothing", new InstantCommand());
-    autoChooser.addOption("testEverything", new testEverything(intake, wrist, elevator));
-    autoChooser.addOption("double amp", new doubleAmp(drive, elevator, intake, wrist));
   
    
-
-
-
-    //starts the control type chooser
-    controlChooser.addOption("Two Controler", 0);
-    controlChooser.addOption("One controler", 1);
-    controlChooser.addOption("jace control", 2);
-    controlChooser.addOption("MidiControl alone", 3);
-    controlChooser.addOption("autoDriveTest", 4);
-    controlChooser.setDefaultOption("Comp Controlls", 5);
 
 
     poseChooser.setDefaultOption("leftCorner", FeildPosits.startingPosit.cornerStart);
@@ -111,7 +78,6 @@ public class Robot extends TimedRobot {
 
 
     SmartDashboard.putData("control type", controlChooser);
-    SmartDashboard.putData("autos: ", autoChooser);
     SmartDashboard.putData("startingPose", poseChooser);
     
     //start cameraServer
@@ -126,37 +92,6 @@ public class Robot extends TimedRobot {
     drive.resetEncoder();
     semiAutoManager.resetAudomity(poseChooser.getSelected());
   }
-
-  private void configureControls() {
-    if (controlChooser.getSelected()==null){}
-
-    else if (controlChooser.getSelected()==0){
-      controlInitalizer.configureTwoControllersBasic(controller1, controller2);
-    }
-
-    else if (controlChooser.getSelected()==1){
-      controlInitalizer.configureOneControllersBasic(controller1);
-    }
-
-
-    else if (controlChooser.getSelected()==2){
-      controlInitalizer.initalizeJaceControllWithSecondController(controller1, controller2);
-
-    }
-    else if (controlChooser.getSelected()==3){
-      controlInitalizer.initalizeMIDIAloneControl(midi);
-    }
-    else if (controlChooser.getSelected()==4){
-      controlInitalizer.autoDriveTest(controller1);
-    }
-
-    else if (controlChooser.getSelected()==5){
-      controlInitalizer.jaceControllWithMidi(controller1, midi);
-    }
-     
-
-  }
-    
   
 
   /**
@@ -173,11 +108,6 @@ public class Robot extends TimedRobot {
     // and running subsystem periodic() methods.  This must be called from the robot's periodic
     // block in order for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
-    semiAutoManager.periodic();
-
-    
-    
-
     semiAutoManager.periodic();
 
   }

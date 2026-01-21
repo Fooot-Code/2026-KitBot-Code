@@ -74,48 +74,6 @@ public final class Constants {
 
     }
 
-
-    public static final class elevator {
-        public static final int motorPortLeft = 3;
-        public static final int motorPortRight = 4;
-
-        public static final int topLimitSwitch = 2;
-        public static final int bottomLimitSwitch = 0;
-
-        public static final double elevatorUpSpeed = -0.6;
-        public static final double elevatorDownSpeed = 0.3;
-        public static final double elevatorStayAtTopSpeed = -0.06;
-        public static final double elevatorBackupDownSpeed=0.01;
-        public static final double elevatorBackupUpSpeed=-0.3;
-        public static final double elevatorBackupTime = 1.3;
-        public static final double elevatorClimbSpeed = 0.6;
-        public static final double elevatorStayClimbingSpeed = 0.4;
-    }
-  
-    // Changing Solenoid Values idk 50/50 this'll work
-    public static final class pneumatics{
-        public static final int hubID = 8;
-
-
-        public static final int solenoidPortA=0;
-        public static final int solenoidPortB=1;
-        
-
-        public static final int elevatorPistonID = 5;
-
-    }                             
-
-
-    public static final class robotStats{
-        public static double highGearRatio;
-        public static final double trackWidth=0.3937;
-        public static final double wheelRadius=0.054;
-        public static final double gearRatio=8.5;
-        public static final double SemiAutoRoutineWaitTimes = 0.25;
-
-
-    }
-
     public static final class intake {
         public static final int counterCap = 25; // this number is untested, it should run for 0.5 seconds after note is taken
         public static final int beamBreakPort = 1;
@@ -127,31 +85,6 @@ public final class Constants {
             public static final double outakeSpeed = -1;
             // public static final int intakeRaiseSpeed = 1;
         }
-
-        public static final class intakeNote {
-            public static final int intakeMotorPortLeft = 7;
-            public static final int intakeMotorPortRight = 11;
-        }
-        
-        // public static final class raisingIntake {
-        //     public static final int raisingMotorPort = 0;
-
-        //     public static final int topLimitSwitchPort = 0;
-        //     public static final int bottomLimitSwitchPort = 0;
-        // }
-    }
-
-
-
-
-
-    public static final class climbingArm{
-        public static final int motorPort = 0;
-
-        public static final int limitSwitchRight = 0;
-        public static final int limitSwitchLeft = 0;
-
-        public static final int armDownSpeed = 0;
     }
 
     public static final class auto{
@@ -181,50 +114,6 @@ public final class Constants {
         }
 
     }
-    public static final class Midi{
-        public static final String[] buttonNames={
-            "bankButton1", 
-            "bankButton2", 
-            "slider1", 
-            "slider2", 
-            "slider3", 
-            "slider4", 
-            "slider5", 
-            "slider6", 
-            "slider7", 
-            "slider8", 
-            "slider9", 
-            "dail1", 
-            "dail2", 
-            "dail3", 
-            "dail4", 
-            "dail5", 
-            "dail6", 
-            "dail7", 
-            "dail8", 
-            "dail9", 
-            "button1",
-            "button2",
-            "button3",
-            "button4",
-            "button5",
-            "button6",
-            "button7",
-            "button8",
-            "button9",
-            "record",
-            "pause",
-            "play",
-            "rewindLeft",
-            "rewindRight",
-            "replay",
-            "sliderAB",
-            "rightSilverDial",
-            "leftSilverDial"};
-    }
-
-
-    //work please git
 
 
 
@@ -246,40 +135,6 @@ public final class Constants {
         }
     }
 
-
-
-    public static final class wrist {
-        
-
-        public static final class ports {
-            public static final int motorPort = 10;
-            public static final int encoderLimitSwitch = 3;
-        }
-
-        public static final class positions{
-            public static final double up = 0;
-            public static final double intake = 115;
-            public static final double amp = 56;
-        }
-
-        public static final class motorSpeeds {
-            public static final double motorUp = 0.3;
-            public static final double motorDown = -0.2;
-            public static final double maxSpeed = 0.3;
-        }
-
-        public static final double resetPosition = 0;
-
-        public static final double tolerance = 0.017;
-        public static final double kp = 0.4;
-        public static final double ki = 0;
-
-        public static final double kd = 0.1;
-        public static final double gearRatio=40;
-
-        public static final double resetSpeed = -0.3;
-
-    }
 
     public static final int MOVEMENT_JOYSTICK = 0;
     public static final int MANIPULATOR_JOYSTICK = 1;
@@ -320,11 +175,6 @@ public final class Constants {
 
             
         }
-    }
-
-
-    public static final class fieldPosits{
-        
     }
 
 }
