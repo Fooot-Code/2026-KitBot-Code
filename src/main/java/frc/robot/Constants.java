@@ -4,17 +4,7 @@
 
 package frc.robot;
 
-import java.util.List;
-
-import edu.wpi.first.math.controller.SimpleMotorFeedforward;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.DifferentialDriveKinematics;
-import edu.wpi.first.math.trajectory.Trajectory;
-import edu.wpi.first.math.trajectory.TrajectoryConfig;
-import edu.wpi.first.math.trajectory.TrajectoryGenerator;
-import edu.wpi.first.math.trajectory.constraint.DifferentialDriveVoltageConstraint;
 
 /**
  * The Constants class provides a convenient place for teams to hold robot-wide
@@ -70,6 +60,16 @@ public final class Constants {
         public static final DifferentialDriveKinematics kinematics = new DifferentialDriveKinematics(Constants.robotStats.trackWidth);
         public static final double ksVolts = 1.22;
         public static final double kvVoltSecondsPerMeter = 2.402;
+
+
+    }
+
+    public static final class robotStats{
+        public static double highGearRatio;
+        public static final double trackWidth=0.3937;
+        public static final double wheelRadius=0.054;
+        public static final double gearRatio=8.5;
+        public static final double SemiAutoRoutineWaitTimes = 0.25;
 
 
     }

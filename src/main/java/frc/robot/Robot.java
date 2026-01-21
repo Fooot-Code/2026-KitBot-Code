@@ -7,26 +7,15 @@
 
 package frc.robot;
 
-import edu.wpi.first.cameraserver.CameraServer;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.Timer;
-import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 
-import frc.robot.Constants.auto;
 import frc.robot.subsystems.*;
-import frc.robot.commands.*;
 
 //import frc.robot.autoRoutines.*;
-import frc.robot.controlInitalizer;
-import frc.robot.autoRoutines.doubleAmp;
-import frc.robot.Constants.speakerShooter;
 
 
 
@@ -42,7 +31,6 @@ public class Robot extends TimedRobot {
   private Command m_autonomousCommand; // make this just shoot
   final DriveBase drive = new DriveBase();
   final Intake intake = new Intake();
-  final Gyro gyro = new Gyro();
   final Timer timer = new Timer();
 
 
@@ -59,38 +47,8 @@ public class Robot extends TimedRobot {
   public void robotInit() {
     // Instantiate our RobotContainer.  This will perform all our button bindings, and put our
     // autonomous chooser on the dashboard.
-    semiAutoManager.configureSemiAutoManager(drive, gyro, lime, timer);
-
-    configureControls();
-    midi.InitButtons();
-
-    
-    // starts the auto selector
-  
-   
-
-
-    poseChooser.setDefaultOption("leftCorner", FeildPosits.startingPosit.cornerStart);
-    poseChooser.addOption("leftSpeaker", FeildPosits.startingPosit.leftSpeakerStart);
-    poseChooser.addOption("middleSpeaker", FeildPosits.startingPosit.middleSpeakerStart);
-    poseChooser.addOption("rightSpeaker", FeildPosits.startingPosit.rightSpeakerStart);
-    poseChooser.addOption("right corner", FeildPosits.startingPosit.farRightStartForPosits);
-
-
-    SmartDashboard.putData("control type", controlChooser);
-    SmartDashboard.putData("startingPose", poseChooser);
-    
-    //start cameraServer
-
-    
-
-    //configureControls();
-
-
-    //gyro.reset();
 
     drive.resetEncoder();
-    semiAutoManager.resetAudomity(poseChooser.getSelected());
   }
   
 
@@ -108,7 +66,6 @@ public class Robot extends TimedRobot {
     // and running subsystem periodic() methods.  This must be called from the robot's periodic
     // block in order for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
-    semiAutoManager.periodic();
 
   }
 
@@ -131,12 +88,6 @@ public class Robot extends TimedRobot {
    */
   @Override
   public void autonomousInit() {
-    m_autonomousCommand = autoChooser.getSelected();
-
-    // schedule the autonomous command (example)
-    if (m_autonomousCommand != null) {
-      m_autonomousCommand.schedule();
-    }
     
     
   }
@@ -157,8 +108,6 @@ public class Robot extends TimedRobot {
     if (m_autonomousCommand != null) {
       CommandScheduler.getInstance().cancelAll();
     }
-    configureControls();
-
     
   }
 
